@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>대학생 올인원 플래너</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- ① 상단 제목 영역 -->
+    <header class="app-header">
+      <div class="header-title-group">
+        <h1>대학생 올인원 플래너</h1>
+        <p class="header-subtitle">해야 할 일, 마감일, 남은 가용 일수, 진행 상태를 한곳에서 확인하세요.</p>
+      </div>
+      <div class="today-box" aria-label="오늘 날짜">
+        <span class="today-label">오늘</span>
+        <strong id="today-display">-</strong>
+      </div>
+    </header>
+
+    <main>
+      <!-- ② 새 일정 입력 영역 [REQ-01, REQ-03] -->
+      <section class="panel input-panel" aria-labelledby="form-heading">
+        <h2 id="form-heading" class="section-title">새 일정 등록</h2>
+        <form id="task-form" novalidate>
+          <div class="form-row">
+            <div class="form-field field-title">
+              <label for="task-title">할 일 이름 <span class="required-mark">*</span></label>
+              <input
+                type="text"
+                id="task-title"
+                name="title"
+                placeholder="예: 전공 보고서 제출, 팀 발표 준비"
+                maxlength="100"
+                autocomplete="off"
+                required
+              >
+            </div>
+
+            <div class="form-field field-date">
+              <label for="task-due-date">마감일 <span class="required-mark">*</span></label>
+              <input
+                type="date"
+                id="task-due-date"
+                name="dueDate"
+                required
+              >
+            </div>
+
+            <div class="form-field field-category">
+              <label for="task-category">일정 구분 <span class="optional-mark">(선택)</span></label>
+              <select id="task-category" name="category">
+                <option value="">선택 안 함</option>
+                <option value="학업">학업</option>
+                <option value="팀 프로젝트">팀 프로젝트</option>
+                <option value="개인 일정">개인 일정</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="deduction-fieldset">
+            <legend>가용 일수 차감 선택 <span class="optional-mark">(선택 · 기본: 0일 차감)</span></legend>
+            <p class="field-help">오늘~다른 과제 마감일 사이에 이 일정이 잡혀 있으면, 선택한 일수만큼 다른 과제의 남은 가용 일수에서 자동으로 빠집니다.</p>
+            <div class="deduction-options">
+              <label class="deduction-option">
+                <input type="radio" name="deductionDays" value="0" checked>
+                <span>0일 차감 <small>(차감 안 함)</small></span>
+              </label>
+              <label class="deduction-option">
+                <input type="radio" name="deductionDays" value="0.5">
+                <span>0.5일 차감</span>
+              </label>
+              <label class="deduction-option">
+                <input type="radio" name="deductionDays" value="1">
+                <span>1일 차감</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <p id="form-error" class="form-error" role="alert" aria-live="polite" hidden></p>
+            <button type="submit" id="add-task-btn" class="primary-btn">일정 추가</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ③ 전체 일정 목록 영역 [REQ-02, REQ-03, REQ-04, REQ-05] -->
+      <section class="panel list-panel" aria-labelledby="list-heading">
+        <div class="list-header">
+          <h2 id="list-heading" class="section-title">전체 일정 목록</h2>
+          <p class="list-hint">마감일이 가까운 순서대로 자동 정렬됩니다.</p>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p>아직 등록된 일정이 없습니다.</p>
+          <p class="empty-subtext">위에서 할 일 이름과 마감일을 입력해 첫 일정을 추가해 보세요.</p>
+        </div>
+
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- 실수 방지용 삭제 확인 창 -->
+  <div
+    id="delete-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="delete-modal-title"
+    hidden
+  >
+    <div class="modal-dialog">
+      <h2 id="delete-modal-title" class="modal-title">일정을 삭제할까요?</h2>
+      <p id="delete-modal-message" class="modal-message"></p>
+      <p id="delete-modal-note" class="modal-note" hidden></p>
+      <div class="modal-actions">
+        <button type="button" id="cancel-delete-btn" class="secondary-btn">취소</button>
+        <button type="button" id="confirm-delete-btn" class="danger-btn">삭제</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
